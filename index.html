@@ -348,7 +348,7 @@ body{
 
 /* ==================== CONTACT MODAL ==================== */
 #contactModal{
-  position:fixed; inset:0; z-index:10000;
+  position:fixed; inset:0; z-index:10002;
   background:rgba(0,0,0,.72);
   backdrop-filter:blur(6px);
   display:flex; align-items:center; justify-content:center;
@@ -399,6 +399,24 @@ body{
 .contact-copy:hover{ box-shadow:0 0 14px rgba(210,153,29,.6); transform:translateY(-1px); }
 .contact-tip{ text-align:center; font-size:11px; color:var(--dim); margin-top:6px; letter-spacing:1px; }
 
+/* ==================== WECHAT CONTACT ==================== */
+.wx-card{ width:400px; padding:26px 28px 20px; border-color:rgba(7,193,96,.42);
+  box-shadow:0 0 40px rgba(7,193,96,.18), 0 0 80px rgba(88,166,255,.10); }
+.wx-qrbox{ width:210px; margin:2px auto 18px; padding:10px; border-radius:12px; background:#fff; position:relative; }
+.wx-qr{ display:block; width:190px; height:190px; }
+.wx-qrtip{ position:absolute; left:50%; bottom:-13px; transform:translateX(-50%); white-space:nowrap;
+  background:#07c160; color:#fff; font-size:11px; font-weight:700; padding:4px 12px; border-radius:999px; letter-spacing:1px; }
+.wx-trust div{ display:flex; gap:8px; font-size:11.5px; line-height:2; color:var(--text2); }
+.wx-trust b{ color:#07c160; }
+.wx-ok{ width:100%; margin-top:14px; background:#07c160; color:#04170b; border:none; border-radius:8px;
+  padding:10px; font-size:13px; font-weight:800; letter-spacing:2px; cursor:pointer; transition:.25s; }
+.wx-ok:hover{ box-shadow:0 0 16px rgba(7,193,96,.55); }
+.wx-risk{ margin-top:12px; font-size:10.5px; line-height:1.8; color:var(--dim); text-align:center; }
+.dq-wxfloat{ position:fixed; right:16px; bottom:62px; z-index:9000; display:flex; align-items:center; gap:5px;
+  padding:8px 13px; border-radius:8px; cursor:pointer; font-size:12px; font-weight:700; letter-spacing:1px;
+  border:1px solid rgba(7,193,96,.45); background:rgba(22,27,34,.92); color:#07c160; transition:.25s; }
+.dq-wxfloat:hover{ box-shadow:0 0 14px rgba(7,193,96,.45); transform:translateY(-1px); }
+
 /* ==================== API KEY SETTINGS ==================== */
 .api-float-btn{
   position:fixed; right:16px; bottom:16px; z-index:9000;
@@ -443,32 +461,29 @@ body{
   <div class="load-status" id="loadStatus">初始化引擎...</div>
 </div>
 
-<!-- CONTACT MODAL -->
+<!-- CONTACT MODAL：微信二维码 -->
 <div id="contactModal">
-  <div class="contact-card">
+  <div class="contact-card wx-card">
     <button class="contact-close" onclick="closeContactModal()">×</button>
-    <div class="contact-title">加入量化交流圈</div>
-    <div class="contact-sub">策略交流 · 因子分享 · 实时答疑</div>
-    <div class="contact-item">
-      <div>
-        <div class="contact-label">QQ 交流群</div>
-        <div class="contact-value">436722844</div>
-      </div>
-      <button class="contact-copy" onclick="copyContact(this)">复制</button>
+    <div class="contact-title">量化交流</div>
+    <div class="contact-sub">策略研究 · 回测方法 · 使用问题</div>
+    <div class="wx-qrbox">
+      <img class="wx-qr" src="assets/wechat-qr.png" alt="微信二维码" width="190" height="190">
+      <div class="wx-qrtip">微信扫码 · 技术交流</div>
     </div>
-    <div class="contact-item">
-      <div>
-        <div class="contact-label">QQ 联系</div>
-        <div class="contact-value">207442662</div>
-      </div>
-      <button class="contact-copy" onclick="copyContact(this)">复制</button>
+    <div class="wx-trust">
+      <div><b>✓</b><span>开源代码可查，回测过程可复现</span></div>
+      <div><b>✓</b><span>可交流策略研究与回测方法（历史案例，仅供研究）</span></div>
+      <div><b>✓</b><span>如后续提供投顾类服务，由持牌机构在合规前提下开展</span></div>
     </div>
-    <div class="contact-tip">点击复制号码，打开 QQ 即可加入 / 联系</div>
+    <button class="wx-ok" onclick="closeContactModal()">先看 Demo →</button>
+    <div class="wx-risk">本项目为开源技术演示，不构成荐股；如需投顾类服务请核验对方持牌资质。本页面不构成任何投资建议，历史回测不代表未来收益，市场有风险。</div>
   </div>
 </div>
 
 <!-- API SETTINGS -->
 <button class="api-float-btn" onclick="openApiSettings()">⚙ API 设置</button>
+<button class="dq-wxfloat" onclick="showContactModal()">📈 专业机构</button>
 <div id="apiModal">
   <div class="contact-card">
     <button class="contact-close" onclick="closeApiSettings()">×</button>
@@ -575,23 +590,25 @@ body{
   const msgs=['初始化引擎...','加载数据源...','获取最新事件...','启动实时TICK...'];
   function step(){
     if(p<100){p+=3+Math.random()*8;if(p>100)p=100;pb.style.width=p+'%';st.textContent=msgs[Math.min(Math.floor(p/25),3)];setTimeout(step,40+Math.random()*30)}
-    else{st.textContent='READY';setTimeout(()=>{ls.classList.add('hidden');mg.style.display='grid';initAll();showContactModal()},200)}
+    else{st.textContent='READY';setTimeout(()=>{ls.classList.add('hidden');mg.style.display='grid';initAll();openContactOnce()},200)}
   }
   step();
 })();
 
 // ==================== CONTACT MODAL ====================
-function showContactModal(){ const m=document.getElementById('contactModal'); if(m)m.classList.add('show'); }
-function closeContactModal(){ const m=document.getElementById('contactModal'); if(m)m.classList.remove('show'); }
-function copyContact(btn){
-  const el=btn.parentElement.querySelector('.contact-value');
-  if(!el) return;
-  const val=el.textContent.trim();
-  const done=()=>{ const o=btn.textContent; btn.textContent='已复制'; btn.style.background='var(--green-dn)'; btn.style.color='#0d1117'; setTimeout(()=>{ btn.textContent=o; btn.style.background=''; btn.style.color=''; },1200); };
-  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(val).then(done).catch(()=>fallback()); }
-  else{ fallback(); }
-  function fallback(){ const t=document.createElement('textarea'); t.value=val; t.style.position='fixed'; t.style.opacity='0'; document.body.appendChild(t); t.select(); try{ document.execCommand('copy'); done(); }catch(e){} document.body.removeChild(t); }
+const CONTACT_FLAG='quant_dashboard_contact_shown';
+function showContactModal(){
+  const m=document.getElementById('contactModal');
+  if(m)m.classList.add('show');
+  try{ sessionStorage.setItem(CONTACT_FLAG,'1'); }catch(e){}
 }
+// 每次会话首次进入才自动弹；之后靠右下角「📈 专业机构」按钮打开
+function openContactOnce(){
+  let shown=false;
+  try{ shown=sessionStorage.getItem(CONTACT_FLAG)==='1'; }catch(e){}
+  if(!shown)showContactModal();
+}
+function closeContactModal(){ const m=document.getElementById('contactModal'); if(m)m.classList.remove('show'); }
 
 // ==================== API KEY ====================
 function openApiSettings(){
