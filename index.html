@@ -411,6 +411,13 @@ body{
 .wx-ok{ width:100%; margin-top:14px; background:#07c160; color:#04170b; border:none; border-radius:8px;
   padding:10px; font-size:13px; font-weight:800; letter-spacing:2px; cursor:pointer; transition:.25s; }
 .wx-ok:hover{ box-shadow:0 0 16px rgba(7,193,96,.55); }
+.wx-links{ display:flex; flex-direction:column; gap:7px; margin:0 0 10px; }
+.wx-link{ display:flex; align-items:center; justify-content:center; gap:5px; padding:9px; border-radius:8px;
+  font-size:12px; font-weight:700; letter-spacing:.5px; text-decoration:none; transition:.25s; }
+.wx-link.primary{ color:#fff; background:linear-gradient(100deg,#12b7f5,#0a84ff); }
+.wx-link.primary:hover{ box-shadow:0 0 16px rgba(18,183,245,.5); transform:translateY(-1px); }
+.wx-link.ghost{ color:var(--text2); background:rgba(255,255,255,.05); border:1px solid var(--border); }
+.wx-link.ghost:hover{ color:var(--text); border-color:rgba(18,183,245,.45); }
 .wx-risk{ margin-top:12px; font-size:10.5px; line-height:1.8; color:var(--dim); text-align:center; }
 .dq-wxfloat{ position:fixed; right:16px; bottom:62px; z-index:9000; display:flex; align-items:center; gap:5px;
   padding:8px 13px; border-radius:8px; cursor:pointer; font-size:12px; font-weight:700; letter-spacing:1px;
@@ -470,6 +477,10 @@ body{
     <div class="wx-qrbox">
       <img class="wx-qr" src="assets/wechat-qr.png" alt="QQ群二维码" width="190" height="190">
       <div class="wx-qrtip">QQ扫码 · WGG股票量化VIP群</div>
+    </div>
+    <div class="wx-links">
+      <a class="wx-link primary" href="https://quant-license-d8gfwz43a3904a644-1325780668.tcloudbaseapp.com/survey/" target="_blank" rel="noopener">问卷答题 · 领云开量化体验卡 →</a>
+      <a class="wx-link ghost" href="https://quant-license-d8gfwz43a3904a644-1325780668.tcloudbaseapp.com/survey/kb/index.html" target="_blank" rel="noopener">官方网站 · 了解更多</a>
     </div>
     <div class="wx-trust">
       <div><b>✓</b><span>开源代码可查，回测过程可复现</span></div>
